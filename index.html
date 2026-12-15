@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulchiinsa Magaalaa Bulee Horaa | Bule Hora City Administration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --oromia-red: #D92323;
+            --oromia-red-dark: #991B1B;
+            --oromia-black: #111827;
+            --oromia-white: #FFFFFF;
+            --odaa-green: #15803D;
+            --gold-accent: #D97706;
+            --bg-light: #F3F4F6;
+            --text-dark: #1F2937;
+            --text-muted: #6B7280;
+            --border-color: #E5E7EB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.65;
+        }
+
+        /* Oromia Flag Ribbon */
+        .flag-ribbon {
+            display: flex;
+            height: 6px;
+            width: 100%;
+        }
+        .flag-red { flex: 1; background-color: var(--oromia-red); }
+        .flag-white { flex: 1; background-color: var(--oromia-white); }
+        .flag-black { flex: 1; background-color: var(--oromia-black); }
+
+        /* Top Utility Bar */
+        .top-bar {
+            background-color: var(--oromia-black);
+            color: var(--oromia-white);
+            padding: 8px 5%;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .top-bar-left span {
+            margin-right: 18px;
+            color: #D1D5DB;
+        }
+
+        .top-bar-left i {
+            color: var(--oromia-red);
+            margin-right: 6px;
+        }
+
+        .lang-switcher button {
+            background: transparent;
+            border: 1px solid #4B5563;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .lang-switcher button.active, .lang-switcher button:hover {
+            background-color: var(--oromia-red);
+            border-color: var(--oromia-red);
+        }
+
+        /* Breaking News Ticker */
+        .news-ticker {
+            background-color: #FEF2F2;
+            border-bottom: 1px solid #FECACA;
+            padding: 8px 5%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.88rem;
+            overflow: hidden;
+        }
+
+        .ticker-badge {
+            background-color: var(--oromia-red);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            white-space: nowrap;
+        }
+
+        .ticker-text {
+            color: var(--oromia-black);
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Header & Navbar */
+        header {
+            background-color: var(--oromia-white);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .odaa-emblem {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--oromia-red), var(--oromia-black));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            border: 2px solid var(--gold-accent);
+        }
+
+        .brand-text h1 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--oromia-black);
+            line-height: 1.2;
+        }
+
+        .brand-text p {
+            font-size: 0.75rem;
+            color: var(--oromia-red);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--oromia-red);
+        }
+
+        .btn-portal {
+            background-color: var(--oromia-red);
+            color: white !important;
+            padding: 9px 16px;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--oromia-black);
+        }
+
+        /* Hero Section with Real Bule Hora Photo */
+        .hero {
+            background: linear-gradient(rgba(17, 24, 39, 0.74), rgba(153, 27, 27, 0.72)), 
+                        url('./bulehora-hero.jpg'),
+                        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 85px 5% 110px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            max-width: 850px;
+            margin: 0 auto 14px;
+            line-height: 1.25;
+        }
+
+        .hero p {
+            font-size: 1.08rem;
+            max-width: 720px;
+            margin: 0 auto 30px;
+            color: #E5E7EB;
+        }
+
+        .hero-search {
+            max-width: 620px;
+            margin: 0 auto;
+            display: flex;
+            background: white;
+            border-radius: 8px;
+            padding: 6px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        .hero-search input {
+            flex: 1;
+            border: none;
+            padding: 12px 16px;
+            font-size: 0.98rem;
+            outline: none;
+            color: var(--text-dark);
+        }
+
+        .hero-search button {
+            background-color: var(--oromia-red);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        /* E-Services Quick Cards */
+        .services-section {
+            margin-top: -55px;
+            margin-bottom: 65px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 26px 22px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border-top: 4px solid var(--oromia-red);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px
